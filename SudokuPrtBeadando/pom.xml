@@ -146,8 +146,8 @@
                         <configuration>
                             <excludes>
                                 <exclude>hu/nye/progtech/sudoku/Main.class</exclude>
-                                <exclude>hu/nye/progtech/sudoku/game/Game.class</exclude>
-                                <exclude>hu/nye/progtech/sudoku/model/*</exclude>
+                                <exclude>hu/nye/progtech/sudoku/Game*.class</exclude>
+                                <exclude>hu/nye/progtech/sudoku/modell/*</exclude>
                             </excludes>
                             <rules>
                                 <rule>

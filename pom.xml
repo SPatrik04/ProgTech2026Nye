@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>hu.nye.progtech</groupId>
-    <artifactId>SudokuPrtBeadando</artifactId>
+    <artifactId>RushHourPrtBeadando</artifactId>
     <version>1.0-SNAPSHOT</version>
 
     <properties>
@@ -80,7 +80,7 @@
                     <archive>
                         <manifest>
                             <addClasspath>true</addClasspath>
-                            <mainClass>hu.nye.progtech.sudoku.Main</mainClass>
+                            <mainClass>hu.nye.progtech.rushhour.Main</mainClass>
                         </manifest>
                     </archive>
                 </configuration>
@@ -94,7 +94,7 @@
                 <configuration>
                     <archive>
                         <manifest>
-                            <mainClass>hu.nye.progtech.sudoku.Main</mainClass>
+                            <mainClass>hu.nye.progtech.rushhour.Main</mainClass>
                         </manifest>
                     </archive>
                     <descriptorRefs>
@@ -145,9 +145,9 @@
                         </goals>
                         <configuration>
                             <excludes>
-                                <exclude>hu/nye/progtech/sudoku/Main.class</exclude>
-                                <exclude>hu/nye/progtech/sudoku/Game*.class</exclude>
-                                <exclude>hu/nye/progtech/sudoku/modell/*</exclude>
+                                <exclude>hu/nye/progtech/rushhour/Main.class</exclude>
+
+                                <exclude>hu/nye/progtech/rushhour/modell/*</exclude>
                             </excludes>
                             <rules>
                                 <rule>

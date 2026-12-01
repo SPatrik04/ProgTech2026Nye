@@ -1,4 +1,4 @@
-package hu.nye.progtech.sudoku.modell;
+package hu.nye.progtech.rushhour.modell;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;

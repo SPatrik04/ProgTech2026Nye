@@ -1,4 +1,4 @@
-package hu.nye.progtech.sudoku.repository;
+package hu.nye.progtech.rushhour.repository;
 
 
 import java.sql.Connection;
@@ -19,12 +19,11 @@ public class HighScoreRepository {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(HighScoreRepository.class);
     private final String jdbcUrl;
-
     /**
-     * Létrehoz egy repository példányt az alapértelmezett sudoku.db adatbázissal.
+     * Létrehoz egy repository példányt az alapértelmezett rushhour.db adatbázissal.
      */
     public HighScoreRepository() {
-        this("jdbc:sqlite:sudoku.db");
+        this("jdbc:sqlite:rushhour.db");
     }
 
     /**

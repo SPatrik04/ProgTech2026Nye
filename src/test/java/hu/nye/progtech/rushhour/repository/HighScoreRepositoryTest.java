@@ -1,4 +1,4 @@
-package hu.nye.progtech.sudoku.repository;
+package hu.nye.progtech.rushhour.repository;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;

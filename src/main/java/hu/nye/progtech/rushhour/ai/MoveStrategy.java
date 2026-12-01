@@ -1,7 +1,7 @@
-package hu.nye.progtech.sudoku.ai;
+package hu.nye.progtech.rushhour.ai;
 
-import hu.nye.progtech.sudoku.modell.Move;
-import hu.nye.progtech.sudoku.modell.RushHourBoard;
+import hu.nye.progtech.rushhour.modell.Move;
+import hu.nye.progtech.rushhour.modell.RushHourBoard;
 import java.util.List;
 import java.util.Optional;
 

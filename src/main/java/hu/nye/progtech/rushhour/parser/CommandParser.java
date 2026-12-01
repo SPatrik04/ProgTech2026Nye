@@ -1,7 +1,7 @@
-package hu.nye.progtech.sudoku.parser;
+package hu.nye.progtech.rushhour.parser;
 
-import hu.nye.progtech.sudoku.modell.Direction;
-import hu.nye.progtech.sudoku.modell.Move;
+import hu.nye.progtech.rushhour.modell.Direction;
+import hu.nye.progtech.rushhour.modell.Move;
 import java.util.Locale;
 import java.util.Optional;
 

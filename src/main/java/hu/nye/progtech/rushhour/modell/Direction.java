@@ -1,4 +1,4 @@
-package hu.nye.progtech.sudoku.modell;
+package hu.nye.progtech.rushhour.modell;
 
 /**
  * A csúsztatás négy lehetséges iránya a táblán.

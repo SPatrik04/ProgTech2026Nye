@@ -1,13 +1,13 @@
-package hu.nye.progtech.sudoku.parser;
+package hu.nye.progtech.rushhour.parser;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.dataformat.xml.XmlMapper;
-import hu.nye.progtech.sudoku.modell.Direction;
-import hu.nye.progtech.sudoku.modell.Exit;
-import hu.nye.progtech.sudoku.modell.Orientation;
-import hu.nye.progtech.sudoku.modell.RushHourBoard;
-import hu.nye.progtech.sudoku.modell.Vehicle;
+import hu.nye.progtech.rushhour.modell.Direction;
+import hu.nye.progtech.rushhour.modell.Exit;
+import hu.nye.progtech.rushhour.modell.Orientation;
+import hu.nye.progtech.rushhour.modell.RushHourBoard;
+import hu.nye.progtech.rushhour.modell.Vehicle;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -20,6 +20,9 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import java.io.BufferedReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 
 /**
  * Rush Hour NxM pályák és játékállások fájlkezelését végző parser osztály (TXT, JSON, XML).
@@ -42,11 +45,46 @@ public class BoardParser {
     }
 
     /**
-     * Létrehoz egy alapértelmezett 6x12-es Rush Hour táblát (ha nincs megadva bemeneti fájl).
+     * Létrehoz egy alapértelmezett 6x12-es Rush Hour táblát a default_board.txt fájlból,
+     * vagy hiba esetén a beépített tartalék pályából.
      *
      * @return alapértelmezett RushHourBoard
      */
     public RushHourBoard createDefaultBoard() {
+        try (InputStream is = BoardParser.class.getResourceAsStream("/default_board.txt")) {
+            if (is != null) {
+                RushHourBoard board = loadFromInputStream(is);
+                LOGGER.info("Alapertelmezett palya betoltve a default_board.txt eroforrasbol.");
+                return board;
+            }
+            LOGGER.warn("A default_board.txt nem talalhato, tartalek palya hasznalata.");
+        } catch (IOException e) {
+            LOGGER.warn("Hiba a default_board.txt olvasasakor, tartalek palya hasznalata.", e);
+        }
+        return createFallbackBoard();
+    }
+
+    /**
+     * Beolvas és validál egy Rush Hour pályát egy bemeneti adatfolyamból.
+     *
+     * @param inputStream a pályát tartalmazó adatfolyam
+     * @return a beolvasott és validált RushHourBoard
+     * @throws IOException ha az adatfolyam null, üres vagy hibás formátumú
+     */
+    public RushHourBoard loadFromInputStream(InputStream inputStream) throws IOException {
+        if (inputStream == null) {
+            throw new IOException("A bemeneti adatfolyam null.");
+        }
+        try (BufferedReader reader = new BufferedReader(
+                new InputStreamReader(inputStream, StandardCharsets.UTF_8))) {
+            List<String> lines = reader.lines().collect(Collectors.toList());
+            RushHourBoard board = parseTextLines(lines);
+            validateBoardConsistency(board);
+            return board;
+        }
+    }
+
+    private RushHourBoard createFallbackBoard() {
         List<Exit> exits = List.of(
                 new Exit('A', 2, 11, Direction.RIGHT),
                 new Exit('B', 3, 0, Direction.LEFT)
@@ -61,7 +99,7 @@ public class BoardParser {
                 new Vehicle('G', 4, 1, 2, Orientation.HORIZONTAL),
                 new Vehicle('H', 1, 10, 2, Orientation.VERTICAL)
         );
-        LOGGER.info("Alapertelmezett 6x12-es Rush Hour tabla letrehozva.");
+        LOGGER.info("Tartalek 6x12-es Rush Hour tabla letrehozva.");
         return new RushHourBoard(DEFAULT_ROWS, DEFAULT_COLS, vehicles, exits);
     }
 

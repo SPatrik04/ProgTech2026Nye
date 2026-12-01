@@ -1,7 +1,10 @@
-package hu.nye.progtech.sudoku;
+package hu.nye.progtech.rushhour;
+
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 
 /**
- * Az alkalmazás belépési pontja.
+
  */
 public final class Main {
 
@@ -9,11 +12,12 @@ public final class Main {
     }
 
     /**
-     * Elindítja a Sudoku alkalmazást a Game objektum start() metódusával.
+
      *
-     * @param args parancssori argumentumok (opcionális első paraméter: kezdő szövegfájl)
+     * @param args
      */
     public static void main(String[] args) {
+        System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
         String initialFile = (args != null && args.length > 0) ? args[0] : null;
         Game game = new Game();
         game.start(initialFile);

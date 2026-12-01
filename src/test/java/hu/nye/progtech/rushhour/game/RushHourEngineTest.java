@@ -1,12 +1,12 @@
-package hu.nye.progtech.sudoku.game;
+package hu.nye.progtech.rushhour.game;
 
-import hu.nye.progtech.sudoku.modell.Direction;
-import hu.nye.progtech.sudoku.modell.Exit;
-import hu.nye.progtech.sudoku.modell.Move;
-import hu.nye.progtech.sudoku.modell.Orientation;
-import hu.nye.progtech.sudoku.modell.RushHourBoard;
-import hu.nye.progtech.sudoku.modell.Vehicle;
-import hu.nye.progtech.sudoku.parser.BoardParser;
+import hu.nye.progtech.rushhour.modell.Direction;
+import hu.nye.progtech.rushhour.modell.Exit;
+import hu.nye.progtech.rushhour.modell.Move;
+import hu.nye.progtech.rushhour.modell.Orientation;
+import hu.nye.progtech.rushhour.modell.RushHourBoard;
+import hu.nye.progtech.rushhour.modell.Vehicle;
+import hu.nye.progtech.rushhour.parser.BoardParser;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

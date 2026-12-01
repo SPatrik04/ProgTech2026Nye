@@ -1,10 +1,10 @@
-package hu.nye.progtech.sudoku.parser;
+package hu.nye.progtech.rushhour.parser;
 
-import hu.nye.progtech.sudoku.modell.Direction;
-import hu.nye.progtech.sudoku.modell.Exit;
-import hu.nye.progtech.sudoku.modell.Orientation;
-import hu.nye.progtech.sudoku.modell.RushHourBoard;
-import hu.nye.progtech.sudoku.modell.Vehicle;
+import hu.nye.progtech.rushhour.modell.Direction;
+import hu.nye.progtech.rushhour.modell.Exit;
+import hu.nye.progtech.rushhour.modell.Orientation;
+import hu.nye.progtech.rushhour.modell.RushHourBoard;
+import hu.nye.progtech.rushhour.modell.Vehicle;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
@@ -93,6 +93,6 @@ class BoardParserTest {
         BoardParser spyParser = Mockito.spy(new BoardParser());
         RushHourBoard board = spyParser.createDefaultBoard();
         spyParser.validateBoardConsistency(board);
-        verify(spyParser).validateBoardConsistency(board);
+        verify(spyParser, org.mockito.Mockito.times(2)).validateBoardConsistency(board);
     }
 }

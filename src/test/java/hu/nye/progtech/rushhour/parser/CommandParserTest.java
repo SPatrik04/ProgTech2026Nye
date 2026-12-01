@@ -1,9 +1,9 @@
-package hu.nye.progtech.sudoku.parser;
+package hu.nye.progtech.rushhour.parser;
 
-import hu.nye.progtech.sudoku.modell.Direction;
-import hu.nye.progtech.sudoku.modell.Move;
-import hu.nye.progtech.sudoku.parser.CommandParser.CommandType;
-import hu.nye.progtech.sudoku.parser.CommandParser.ParsedCommand;
+import hu.nye.progtech.rushhour.modell.Direction;
+import hu.nye.progtech.rushhour.modell.Move;
+import hu.nye.progtech.rushhour.parser.CommandParser.CommandType;
+import hu.nye.progtech.rushhour.parser.CommandParser.ParsedCommand;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
